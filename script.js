@@ -90,7 +90,7 @@ if (time >= 12 && time <= 17) {
 if (time >= 18 && time <= 23) {
     return "God kveld " + name;
 }
-if (time >= 24) {
+if (time > 23 || time < 0) {
     return "Ugyldig tid";
 }
 }
@@ -114,9 +114,10 @@ Eksempel 2: ["En", "To", "Tre", "Fire", "Fem", "Seks"] skal returnere
 
 // Fjerner første og siste element fra arrayet
 function arrayFunction(colors) {
-    return colors.slice(1, 3);
+    return colors.slice(1, -1);
 }
 console.log(arrayFunction(["Rød", "Grønn", "Blå", "Gul"]));
+console.log(arrayFunction(["En", "To", "Tre", "Fire", "Fem", "Seks"]));
 
 /******************************************************************************
 5.
